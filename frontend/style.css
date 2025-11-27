@@ -1,0 +1,509 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --radius: 20px;
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+[data-theme="dark"] {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --primary: #818cf8;
+    --primary-hover: #6366f1;
+    --text-main: #f3f4f6;
+    --text-muted: #94a3b8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; transition: background 0.3s, color 0.3s; }
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Animated Background Blobs */
+.background-blobs {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    filter: blur(80px);
+    opacity: 0.6;
+    border-radius: 50%;
+    animation: float 10s infinite ease-in-out;
+}
+
+.blob-1 { background: #ff9a9e; width: 400px; height: 400px; top: -100px; left: -100px; }
+.blob-2 { background: #a18cd1; width: 300px; height: 300px; bottom: -50px; right: -50px; animation-delay: 2s; }
+.blob-3 { background: #fbc2eb; width: 350px; height: 350px; bottom: 50%; left: 50%; transform: translate(-50%, 50%); animation-delay: 4s; }
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(20px) scale(1.05); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+.app-container {
+    width: 90%;
+    max-width: 1200px;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    color: var(--text-main);
+}
+
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.5rem; }
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    height: 100%;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: hidden;
+}
+
+h2 { color: var(--text-main); font-size: 1.2rem; margin-bottom: 10px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 10px; margin-bottom: 10px; }
+.tab-btn {
+    background: transparent;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-weight: 600;
+    border-radius: 12px;
+}
+.tab-btn.active { background: rgba(79, 70, 229, 0.1); color: var(--primary); }
+
+.tab-content { display: none; height: 100%; flex-grow: 1; }
+.tab-content.active { display: flex; flex-direction: column; }
+
+/* Inputs */
+textarea {
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.4);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 15px;
+    resize: none;
+    font-size: 1rem;
+    color: var(--text-main);
+    outline: none;
+}
+textarea:focus { border-color: var(--primary); background: rgba(255,255,255,0.6); }
+
+.drop-zone {
+    border: 2px dashed var(--glass-border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-muted);
+    transition: all 0.2s;
+}
+.drop-zone.dragover { background: rgba(79, 70, 229, 0.1); border-color: var(--primary); }
+
+/* Controls */
+.controls { display: flex; gap: 20px; }
+.control-group { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+select {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,0.5);
+    color: var(--text-main);
+}
+
+.action-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: auto; }
+.btn-primary, .btn-secondary, .btn-ghost {
+    padding: 12px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.1s;
+}
+.btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-primary:active { transform: scale(0.95); }
+.btn-ghost { background: transparent; color: var(--text-muted); }
+
+/* Output */
+.output-header { display: flex; justify-content: space-between; align-items: center; }
+.badge { font-size: 0.8rem; padding: 4px 10px; background: rgba(79, 70, 229, 0.1); color: var(--primary); border-radius: 20px; }
+.output-content { 
+    flex-grow: 1; 
+    overflow-y: auto; 
+    line-height: 1.6; 
+    color: var(--text-main); 
+    font-size: 1rem;
+    padding-right: 10px;
+}
+.output-content ul { padding-left: 20px; }
+
+/* Loader */
+.loader-container { 
+    display: flex; flex-direction: column; align-items: center; justify-content: center; 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    background: var(--glass-bg); backdrop-filter: blur(5px); z-index: 10;
+}
+.spinner {
+    width: 40px; height: 40px; border: 4px solid rgba(79, 70, 229, 0.2); 
+    border-top: 4px solid var(--primary); border-radius: 50%; 
+    animation: spin 1s linear infinite; margin-bottom: 10px;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.hidden { display: none !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    main { grid-template-columns: 1fr; }
+    .app-container { height: auto; margin: 20px 0; }
+}
+/* ===================== */
+/* PREMIUM UI ENHANCEMENTS */
+/* ===================== */
+
+/* Smooth fade-in for whole page */
+body {
+    animation: fadeIn .9s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform: translateY(8px);}
+    to { opacity:1; transform: translateY(0);}
+}
+
+/* Floating animation for cards / containers */
+.glass-card, .container, .card {
+    transition: transform .35s ease, box-shadow .35s ease;
+    animation: floatCard 7s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%,100% { transform: translateY(0px);}
+    50% { transform: translateY(-6px);}
+}
+
+.glass-card:hover, .card:hover, .container:hover {
+    transform: translateY(-8px) scale(1.015);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.22);
+}
+
+/* Button glow effect */
+button, .btn, .primary-btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow .3s ease;
+}
+
+button:hover, .btn:hover, .primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
+}
+
+button:active, .btn:active, .primary-btn:active {
+    transform: scale(.96);
+}
+
+/* ripple effect */
+button::after, .btn::after {
+    content:"";
+    position:absolute;
+    width:0;
+    height:0;
+    background:rgba(255,255,255,.4);
+    border-radius:50%;
+    transform:translate(-50%, -50%);
+    pointer-events:none;
+    transition: width .4s ease, height .4s ease, opacity .4s ease;
+}
+
+button:active::after, .btn:active::after {
+    width:220px;
+    height:220px;
+    opacity:0;
+}
+
+/* Smooth content reveal animation */
+.output-content, .result-area, .tab-content.active {
+    animation: fadeSlide .6s ease forwards;
+    opacity:0;
+}
+
+@keyframes fadeSlide {
+    from { opacity:0; transform: translateY(10px);}
+    to { opacity:1; transform: translateY(0);}
+}
+
+/* Soft hover scale for icons */
+svg, img, .icon {
+    transition: transform .3s ease;
+}
+
+svg:hover, img:hover, .icon:hover {
+    transform: scale(1.1);
+}
+
+/* Liquid blob improved animation (keeps your color) */
+.blob {
+    animation: blobMove 16s infinite ease-in-out alternate;
+}
+
+@keyframes blobMove {
+    0%   { transform: translate(-20px,-10px) scale(1);}
+    50%  { transform: translate(30px,50px) scale(1.2);}
+    100% { transform: translate(-10px,0px) scale(1);}
+}
+/* ========================================= */
+/* 🚀 ULTRA-PREMIUM ADD-ONS (PASTE AT END)   */
+/* ========================================= */
+
+/* 1. CUSTOM SCROLLBARS (Essential for Glass UI) */
+/* Hides the ugly default browser scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent; 
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(150, 150, 150, 0.3);
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary); 
+}
+
+/* 2. TEXT SELECTION HIGHLIGHT */
+/* Matches your theme when user selects text */
+::selection {
+    background: var(--primary);
+    color: white;
+    text-shadow: none;
+}
+
+/* 3. GRADIENT TEXT FOR HEADERS */
+/* Makes the "Content Source" and "Summary" titles pop */
+h2 {
+    background: linear-gradient(90deg, var(--text-main) 0%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* 4. ADVANCED GLASS SHINE EFFECT ON CARDS */
+/* Adds a subtle light reflection moving across cards on hover */
+.glass-card {
+    position: relative;
+    overflow: hidden; /* Ensures shine stays inside */
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.15) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    transition: left 0.7s;
+    pointer-events: none;
+}
+
+.glass-card:hover::before {
+    left: 150%;
+    transition: left 0.7s ease-in-out;
+}
+
+/* 5. INPUT & TEXTAREA NEUMORPHIC DEPTH */
+/* Makes inputs look like they are pressed INTO the glass */
+textarea, select {
+    box-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.05), 
+                inset -2px -2px 8px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+textarea:focus, select:focus {
+    transform: scale(1.01);
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2), 
+                inset 1px 1px 5px rgba(0,0,0,0.02);
+}
+
+/* 6. PULSING STATUS BADGE */
+/* If the badge says "Processing...", it should breathe */
+.badge {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Add a glowing ring animation to the badge */
+.badge::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.2) 0%, transparent 70%);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.badge:hover::after {
+    opacity: 1;
+    transform: scale(1);
+    animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    100% { transform: scale(1.2); opacity: 0; }
+}
+
+/* 7. DRAG & DROP ZONE ADVANCED ANIMATION */
+.drop-zone {
+    background-image: 
+        linear-gradient(45deg, var(--glass-border) 25%, transparent 25%), 
+        linear-gradient(-45deg, var(--glass-border) 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, var(--glass-border) 75%), 
+        linear-gradient(-45deg, transparent 75%, var(--glass-border) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    transition: all 0.4s ease;
+}
+
+.drop-zone:hover, .drop-zone.dragover {
+    background-color: rgba(79, 70, 229, 0.05);
+    animation: stripe-move 1s linear infinite;
+    border-color: var(--primary);
+    transform: scale(0.98);
+}
+
+@keyframes stripe-move {
+    0% { background-position: 0 0, 0 10px, 10px -10px, -10px 0px; }
+    100% { background-position: 20px 20px, 20px 30px, 30px 10px, 10px 20px; }
+}
+
+/* Bounce the upload icon on hover */
+.drop-zone:hover .upload-icon, .drop-zone.dragover .upload-icon {
+    animation: bounce 0.8s infinite;
+    color: var(--primary);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 8. COPY/DOWNLOAD BUTTON TOOLTIPS (CSS ONLY) */
+/* Adds a tooltip when hovering over small icon buttons */
+.icon-btn {
+    position: relative;
+}
+
+.icon-btn::before {
+    content: attr(title);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--text-main);
+    color: var(--glass-bg); /* Inverted colors */
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.icon-btn:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 9. LOADER ENHANCEMENT */
+/* Makes the loader look like a glowing nebula instead of a flat spinner */
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-left-color: var(--primary);
+    box-shadow: 0 0 15px var(--primary);
+}
+
+/* 10. MOBILE POLISH */
+/* Better touch targets for mobile */
+@media (max-width: 768px) {
+    .btn-primary, .btn-secondary, .tab-btn {
+        padding: 14px 20px; /* Larger touch area */
+    }
+    
+    .glass-card:hover {
+        transform: none; /* Disable 3D float on touch devices to prevent lag */
+    }
+}

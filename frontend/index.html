@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Notes Summarizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <header>
+            <div class="logo">
+                <i data-feather="cpu"></i>
+                <span>NotesAI</span>
+            </div>
+            <button id="theme-toggle" class="icon-btn">
+                <i data-feather="moon"></i>
+            </button>
+        </header>
+
+        <main>
+            <section class="glass-card input-section">
+                <h2>Content Source</h2>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="text">Text</button>
+                    <button class="tab-btn" data-tab="file">File / Audio</button>
+                </div>
+
+                <div class="tab-content active" id="text-tab">
+                    <textarea id="text-input" placeholder="Paste your notes, article, or lecture text here..."></textarea>
+                </div>
+
+                <div class="tab-content" id="file-tab">
+                    <div class="drop-zone" id="drop-zone">
+                        <i data-feather="upload-cloud" class="upload-icon"></i>
+                        <p>Drag & Drop PDF, DOCX, TXT or Audio (MP3)</p>
+                        <input type="file" id="file-input" hidden accept=".pdf,.docx,.txt,.mp3,.wav">
+                        <button class="btn-secondary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                        <div id="file-info" class="hidden"></div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <div class="control-group">
+                        <label>Length</label>
+                        <select id="length-selector">
+                            <option value="short">Short</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="long">Long</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Format</label>
+                        <select id="format-selector">
+                            <option value="paragraph">Paragraph</option>
+                            <option value="bullets">Bullet Points</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="clear-btn" class="btn-ghost">Clear</button>
+                    <button id="summarize-btn" class="btn-primary">
+                        <span>Summarize</span>
+                        <i data-feather="zap"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="glass-card output-section">
+                <div class="output-header">
+                    <h2>Summary</h2>
+                    <div class="badges">
+                        <span id="status-badge" class="badge">Ready</span>
+                        <span id="time-badge" class="badge hidden">0.0s</span>
+                    </div>
+                </div>
+
+                <div class="output-content" id="output-content">
+                    <div class="placeholder-text">
+                        Your AI-generated summary will appear here...
+                    </div>
+                </div>
+
+                <div id="loader" class="loader-container hidden">
+                    <div class="spinner"></div>
+                    <p>Processing content...</p>
+                </div>
+
+                <div class="output-actions hidden" id="output-actions">
+                    <button class="icon-btn" id="copy-btn" title="Copy"><i data-feather="copy"></i></button>
+                    <button class="icon-btn" id="download-pdf" title="Download PDF"><i data-feather="file-text"></i></button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+fastapi 
+uvicorn 
+python-multipart 
+pypdf 
+python-docx 
+transformers 
+torch 
+sentencepiece 
+openai-whisper 
+soundfile 
+fpdf
